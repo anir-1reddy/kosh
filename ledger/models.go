@@ -21,9 +21,10 @@ type TransferResult struct {
 }
 
 type Snapshot struct {
-	Accounts []Account
-	Holds    []Hold
-	Entries  []LedgerEntry
+	Accounts           []Account
+	Holds              []Hold
+	Entries            []LedgerEntry
+	IdempotencyRecords []IdempotencyRecord
 }
 
 // Account stores balances as integer paise. Held is the amount reserved for
@@ -82,10 +83,12 @@ type LedgerEntry struct {
 
 // IdempotencyRecord preserves the original result for retries of a write.
 type IdempotencyRecord struct {
-	Key        string
-	TransferID string
-	Status     TransferState
-	Result     []byte
+	Key         string
+	Operation   string
+	RequestHash string
+	TransferID  string
+	Status      TransferState
+	Result      []byte
 }
 
 // TransferRecord tracks the coordinator's durable view of a transfer.
