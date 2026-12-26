@@ -223,6 +223,754 @@ func (TransferState) EnumDescriptor() ([]byte, []int) {
 	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{3}
 }
 
+type PaymentRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Id                 string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	RequesterAccountId string                 `protobuf:"bytes,2,opt,name=requester_account_id,json=requesterAccountId,proto3" json:"requester_account_id,omitempty"`
+	PayerAccountId     string                 `protobuf:"bytes,3,opt,name=payer_account_id,json=payerAccountId,proto3" json:"payer_account_id,omitempty"`
+	AmountPaise        int64                  `protobuf:"varint,4,opt,name=amount_paise,json=amountPaise,proto3" json:"amount_paise,omitempty"`
+	State              string                 `protobuf:"bytes,5,opt,name=state,proto3" json:"state,omitempty"`
+	CreatedAtUnixNanos int64                  `protobuf:"varint,6,opt,name=created_at_unix_nanos,json=createdAtUnixNanos,proto3" json:"created_at_unix_nanos,omitempty"`
+	TransferId         string                 `protobuf:"bytes,7,opt,name=transfer_id,json=transferId,proto3" json:"transfer_id,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *PaymentRequest) Reset() {
+	*x = PaymentRequest{}
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PaymentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PaymentRequest) ProtoMessage() {}
+
+func (x *PaymentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PaymentRequest.ProtoReflect.Descriptor instead.
+func (*PaymentRequest) Descriptor() ([]byte, []int) {
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *PaymentRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *PaymentRequest) GetRequesterAccountId() string {
+	if x != nil {
+		return x.RequesterAccountId
+	}
+	return ""
+}
+
+func (x *PaymentRequest) GetPayerAccountId() string {
+	if x != nil {
+		return x.PayerAccountId
+	}
+	return ""
+}
+
+func (x *PaymentRequest) GetAmountPaise() int64 {
+	if x != nil {
+		return x.AmountPaise
+	}
+	return 0
+}
+
+func (x *PaymentRequest) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *PaymentRequest) GetCreatedAtUnixNanos() int64 {
+	if x != nil {
+		return x.CreatedAtUnixNanos
+	}
+	return 0
+}
+
+func (x *PaymentRequest) GetTransferId() string {
+	if x != nil {
+		return x.TransferId
+	}
+	return ""
+}
+
+type CreatePaymentRequestRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	IdempotencyKey string                 `protobuf:"bytes,1,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
+	Request        *PaymentRequest        `protobuf:"bytes,2,opt,name=request,proto3" json:"request,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *CreatePaymentRequestRequest) Reset() {
+	*x = CreatePaymentRequestRequest{}
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreatePaymentRequestRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreatePaymentRequestRequest) ProtoMessage() {}
+
+func (x *CreatePaymentRequestRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreatePaymentRequestRequest.ProtoReflect.Descriptor instead.
+func (*CreatePaymentRequestRequest) Descriptor() ([]byte, []int) {
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *CreatePaymentRequestRequest) GetIdempotencyKey() string {
+	if x != nil {
+		return x.IdempotencyKey
+	}
+	return ""
+}
+
+func (x *CreatePaymentRequestRequest) GetRequest() *PaymentRequest {
+	if x != nil {
+		return x.Request
+	}
+	return nil
+}
+
+type UpdatePaymentRequestRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	IdempotencyKey string                 `protobuf:"bytes,1,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
+	Id             string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	Action         string                 `protobuf:"bytes,3,opt,name=action,proto3" json:"action,omitempty"`
+	TransferId     string                 `protobuf:"bytes,4,opt,name=transfer_id,json=transferId,proto3" json:"transfer_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *UpdatePaymentRequestRequest) Reset() {
+	*x = UpdatePaymentRequestRequest{}
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdatePaymentRequestRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdatePaymentRequestRequest) ProtoMessage() {}
+
+func (x *UpdatePaymentRequestRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdatePaymentRequestRequest.ProtoReflect.Descriptor instead.
+func (*UpdatePaymentRequestRequest) Descriptor() ([]byte, []int) {
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *UpdatePaymentRequestRequest) GetIdempotencyKey() string {
+	if x != nil {
+		return x.IdempotencyKey
+	}
+	return ""
+}
+
+func (x *UpdatePaymentRequestRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *UpdatePaymentRequestRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *UpdatePaymentRequestRequest) GetTransferId() string {
+	if x != nil {
+		return x.TransferId
+	}
+	return ""
+}
+
+type ListPaymentRequestsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	Direction     string                 `protobuf:"bytes,2,opt,name=direction,proto3" json:"direction,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListPaymentRequestsRequest) Reset() {
+	*x = ListPaymentRequestsRequest{}
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPaymentRequestsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPaymentRequestsRequest) ProtoMessage() {}
+
+func (x *ListPaymentRequestsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPaymentRequestsRequest.ProtoReflect.Descriptor instead.
+func (*ListPaymentRequestsRequest) Descriptor() ([]byte, []int) {
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ListPaymentRequestsRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *ListPaymentRequestsRequest) GetDirection() string {
+	if x != nil {
+		return x.Direction
+	}
+	return ""
+}
+
+type ListPaymentRequestsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Requests      []*PaymentRequest      `protobuf:"bytes,1,rep,name=requests,proto3" json:"requests,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListPaymentRequestsResponse) Reset() {
+	*x = ListPaymentRequestsResponse{}
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPaymentRequestsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPaymentRequestsResponse) ProtoMessage() {}
+
+func (x *ListPaymentRequestsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPaymentRequestsResponse.ProtoReflect.Descriptor instead.
+func (*ListPaymentRequestsResponse) Descriptor() ([]byte, []int) {
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ListPaymentRequestsResponse) GetRequests() []*PaymentRequest {
+	if x != nil {
+		return x.Requests
+	}
+	return nil
+}
+
+type GetAccountInfoRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetAccountInfoRequest) Reset() {
+	*x = GetAccountInfoRequest{}
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetAccountInfoRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetAccountInfoRequest) ProtoMessage() {}
+
+func (x *GetAccountInfoRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetAccountInfoRequest.ProtoReflect.Descriptor instead.
+func (*GetAccountInfoRequest) Descriptor() ([]byte, []int) {
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *GetAccountInfoRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+type AccountInfo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	Type          string                 `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccountInfo) Reset() {
+	*x = AccountInfo{}
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountInfo) ProtoMessage() {}
+
+func (x *AccountInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountInfo.ProtoReflect.Descriptor instead.
+func (*AccountInfo) Descriptor() ([]byte, []int) {
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *AccountInfo) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *AccountInfo) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+type Merchant struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	AccountId     string                 `protobuf:"bytes,2,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Merchant) Reset() {
+	*x = Merchant{}
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Merchant) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Merchant) ProtoMessage() {}
+
+func (x *Merchant) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Merchant.ProtoReflect.Descriptor instead.
+func (*Merchant) Descriptor() ([]byte, []int) {
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *Merchant) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Merchant) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *Merchant) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+type CreateMerchantRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	IdempotencyKey string                 `protobuf:"bytes,1,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
+	Merchant       *Merchant              `protobuf:"bytes,2,opt,name=merchant,proto3" json:"merchant,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *CreateMerchantRequest) Reset() {
+	*x = CreateMerchantRequest{}
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateMerchantRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateMerchantRequest) ProtoMessage() {}
+
+func (x *CreateMerchantRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateMerchantRequest.ProtoReflect.Descriptor instead.
+func (*CreateMerchantRequest) Descriptor() ([]byte, []int) {
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *CreateMerchantRequest) GetIdempotencyKey() string {
+	if x != nil {
+		return x.IdempotencyKey
+	}
+	return ""
+}
+
+func (x *CreateMerchantRequest) GetMerchant() *Merchant {
+	if x != nil {
+		return x.Merchant
+	}
+	return nil
+}
+
+type GetMerchantRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMerchantRequest) Reset() {
+	*x = GetMerchantRequest{}
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMerchantRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMerchantRequest) ProtoMessage() {}
+
+func (x *GetMerchantRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMerchantRequest.ProtoReflect.Descriptor instead.
+func (*GetMerchantRequest) Descriptor() ([]byte, []int) {
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *GetMerchantRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type ListTransactionsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	BeforeNanos   int64                  `protobuf:"varint,2,opt,name=before_nanos,json=beforeNanos,proto3" json:"before_nanos,omitempty"`
+	BeforeId      string                 `protobuf:"bytes,3,opt,name=before_id,json=beforeId,proto3" json:"before_id,omitempty"`
+	Limit         int32                  `protobuf:"varint,4,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListTransactionsRequest) Reset() {
+	*x = ListTransactionsRequest{}
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListTransactionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListTransactionsRequest) ProtoMessage() {}
+
+func (x *ListTransactionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListTransactionsRequest.ProtoReflect.Descriptor instead.
+func (*ListTransactionsRequest) Descriptor() ([]byte, []int) {
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *ListTransactionsRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *ListTransactionsRequest) GetBeforeNanos() int64 {
+	if x != nil {
+		return x.BeforeNanos
+	}
+	return 0
+}
+
+func (x *ListTransactionsRequest) GetBeforeId() string {
+	if x != nil {
+		return x.BeforeId
+	}
+	return ""
+}
+
+func (x *ListTransactionsRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type Transaction struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Id                 string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TransferId         string                 `protobuf:"bytes,2,opt,name=transfer_id,json=transferId,proto3" json:"transfer_id,omitempty"`
+	DeltaPaise         int64                  `protobuf:"varint,3,opt,name=delta_paise,json=deltaPaise,proto3" json:"delta_paise,omitempty"`
+	CreatedAtUnixNanos int64                  `protobuf:"varint,4,opt,name=created_at_unix_nanos,json=createdAtUnixNanos,proto3" json:"created_at_unix_nanos,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *Transaction) Reset() {
+	*x = Transaction{}
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Transaction) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Transaction) ProtoMessage() {}
+
+func (x *Transaction) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Transaction.ProtoReflect.Descriptor instead.
+func (*Transaction) Descriptor() ([]byte, []int) {
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *Transaction) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Transaction) GetTransferId() string {
+	if x != nil {
+		return x.TransferId
+	}
+	return ""
+}
+
+func (x *Transaction) GetDeltaPaise() int64 {
+	if x != nil {
+		return x.DeltaPaise
+	}
+	return 0
+}
+
+func (x *Transaction) GetCreatedAtUnixNanos() int64 {
+	if x != nil {
+		return x.CreatedAtUnixNanos
+	}
+	return 0
+}
+
+type ListTransactionsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Transactions  []*Transaction         `protobuf:"bytes,1,rep,name=transactions,proto3" json:"transactions,omitempty"`
+	HasMore       bool                   `protobuf:"varint,2,opt,name=has_more,json=hasMore,proto3" json:"has_more,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListTransactionsResponse) Reset() {
+	*x = ListTransactionsResponse{}
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListTransactionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListTransactionsResponse) ProtoMessage() {}
+
+func (x *ListTransactionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListTransactionsResponse.ProtoReflect.Descriptor instead.
+func (*ListTransactionsResponse) Descriptor() ([]byte, []int) {
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *ListTransactionsResponse) GetTransactions() []*Transaction {
+	if x != nil {
+		return x.Transactions
+	}
+	return nil
+}
+
+func (x *ListTransactionsResponse) GetHasMore() bool {
+	if x != nil {
+		return x.HasMore
+	}
+	return false
+}
+
 type CreateAccountRequest struct {
 	state               protoimpl.MessageState `protogen:"open.v1"`
 	IdempotencyKey      string                 `protobuf:"bytes,1,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
@@ -237,7 +985,7 @@ type CreateAccountRequest struct {
 
 func (x *CreateAccountRequest) Reset() {
 	*x = CreateAccountRequest{}
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[0]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -249,7 +997,7 @@ func (x *CreateAccountRequest) String() string {
 func (*CreateAccountRequest) ProtoMessage() {}
 
 func (x *CreateAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[0]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -262,7 +1010,7 @@ func (x *CreateAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateAccountRequest.ProtoReflect.Descriptor instead.
 func (*CreateAccountRequest) Descriptor() ([]byte, []int) {
-	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{0}
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *CreateAccountRequest) GetIdempotencyKey() string {
@@ -316,7 +1064,7 @@ type CreateAccountResponse struct {
 
 func (x *CreateAccountResponse) Reset() {
 	*x = CreateAccountResponse{}
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[1]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -328,7 +1076,7 @@ func (x *CreateAccountResponse) String() string {
 func (*CreateAccountResponse) ProtoMessage() {}
 
 func (x *CreateAccountResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[1]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -341,7 +1089,7 @@ func (x *CreateAccountResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateAccountResponse.ProtoReflect.Descriptor instead.
 func (*CreateAccountResponse) Descriptor() ([]byte, []int) {
-	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{1}
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *CreateAccountResponse) GetAccountId() string {
@@ -365,7 +1113,7 @@ type TransferRequest struct {
 
 func (x *TransferRequest) Reset() {
 	*x = TransferRequest{}
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[2]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -377,7 +1125,7 @@ func (x *TransferRequest) String() string {
 func (*TransferRequest) ProtoMessage() {}
 
 func (x *TransferRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[2]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -390,7 +1138,7 @@ func (x *TransferRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransferRequest.ProtoReflect.Descriptor instead.
 func (*TransferRequest) Descriptor() ([]byte, []int) {
-	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{2}
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *TransferRequest) GetIdempotencyKey() string {
@@ -445,7 +1193,7 @@ type TransferResponse struct {
 
 func (x *TransferResponse) Reset() {
 	*x = TransferResponse{}
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[3]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -457,7 +1205,7 @@ func (x *TransferResponse) String() string {
 func (*TransferResponse) ProtoMessage() {}
 
 func (x *TransferResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[3]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -470,7 +1218,7 @@ func (x *TransferResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransferResponse.ProtoReflect.Descriptor instead.
 func (*TransferResponse) Descriptor() ([]byte, []int) {
-	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{3}
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *TransferResponse) GetTransferId() string {
@@ -496,7 +1244,7 @@ type GetBalanceRequest struct {
 
 func (x *GetBalanceRequest) Reset() {
 	*x = GetBalanceRequest{}
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[4]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -508,7 +1256,7 @@ func (x *GetBalanceRequest) String() string {
 func (*GetBalanceRequest) ProtoMessage() {}
 
 func (x *GetBalanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[4]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -521,7 +1269,7 @@ func (x *GetBalanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetBalanceRequest.ProtoReflect.Descriptor instead.
 func (*GetBalanceRequest) Descriptor() ([]byte, []int) {
-	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{4}
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *GetBalanceRequest) GetAccountId() string {
@@ -542,7 +1290,7 @@ type GetBalanceResponse struct {
 
 func (x *GetBalanceResponse) Reset() {
 	*x = GetBalanceResponse{}
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[5]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -554,7 +1302,7 @@ func (x *GetBalanceResponse) String() string {
 func (*GetBalanceResponse) ProtoMessage() {}
 
 func (x *GetBalanceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[5]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -567,7 +1315,7 @@ func (x *GetBalanceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetBalanceResponse.ProtoReflect.Descriptor instead.
 func (*GetBalanceResponse) Descriptor() ([]byte, []int) {
-	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{5}
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GetBalanceResponse) GetAccountId() string {
@@ -598,13 +1346,18 @@ type PrepareRequest struct {
 	AmountPaise        int64                  `protobuf:"varint,3,opt,name=amount_paise,json=amountPaise,proto3" json:"amount_paise,omitempty"`
 	Direction          TransferDirection      `protobuf:"varint,4,opt,name=direction,proto3,enum=kosh.shard.v1.TransferDirection" json:"direction,omitempty"`
 	CreatedAtUnixNanos int64                  `protobuf:"varint,5,opt,name=created_at_unix_nanos,json=createdAtUnixNanos,proto3" json:"created_at_unix_nanos,omitempty"`
+	IdempotencyKey     string                 `protobuf:"bytes,6,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
+	FromAccountId      string                 `protobuf:"bytes,7,opt,name=from_account_id,json=fromAccountId,proto3" json:"from_account_id,omitempty"`
+	ToAccountId        string                 `protobuf:"bytes,8,opt,name=to_account_id,json=toAccountId,proto3" json:"to_account_id,omitempty"`
+	FromShard          string                 `protobuf:"bytes,9,opt,name=from_shard,json=fromShard,proto3" json:"from_shard,omitempty"`
+	ToShard            string                 `protobuf:"bytes,10,opt,name=to_shard,json=toShard,proto3" json:"to_shard,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
 
 func (x *PrepareRequest) Reset() {
 	*x = PrepareRequest{}
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[6]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -616,7 +1369,7 @@ func (x *PrepareRequest) String() string {
 func (*PrepareRequest) ProtoMessage() {}
 
 func (x *PrepareRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[6]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -629,7 +1382,7 @@ func (x *PrepareRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrepareRequest.ProtoReflect.Descriptor instead.
 func (*PrepareRequest) Descriptor() ([]byte, []int) {
-	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{6}
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *PrepareRequest) GetTransferId() string {
@@ -667,6 +1420,41 @@ func (x *PrepareRequest) GetCreatedAtUnixNanos() int64 {
 	return 0
 }
 
+func (x *PrepareRequest) GetIdempotencyKey() string {
+	if x != nil {
+		return x.IdempotencyKey
+	}
+	return ""
+}
+
+func (x *PrepareRequest) GetFromAccountId() string {
+	if x != nil {
+		return x.FromAccountId
+	}
+	return ""
+}
+
+func (x *PrepareRequest) GetToAccountId() string {
+	if x != nil {
+		return x.ToAccountId
+	}
+	return ""
+}
+
+func (x *PrepareRequest) GetFromShard() string {
+	if x != nil {
+		return x.FromShard
+	}
+	return ""
+}
+
+func (x *PrepareRequest) GetToShard() string {
+	if x != nil {
+		return x.ToShard
+	}
+	return ""
+}
+
 type PrepareResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	VoteYes       bool                   `protobuf:"varint,1,opt,name=vote_yes,json=voteYes,proto3" json:"vote_yes,omitempty"`
@@ -677,7 +1465,7 @@ type PrepareResponse struct {
 
 func (x *PrepareResponse) Reset() {
 	*x = PrepareResponse{}
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[7]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -689,7 +1477,7 @@ func (x *PrepareResponse) String() string {
 func (*PrepareResponse) ProtoMessage() {}
 
 func (x *PrepareResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[7]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -702,7 +1490,7 @@ func (x *PrepareResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrepareResponse.ProtoReflect.Descriptor instead.
 func (*PrepareResponse) Descriptor() ([]byte, []int) {
-	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{7}
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *PrepareResponse) GetVoteYes() bool {
@@ -730,7 +1518,7 @@ type DecideRequest struct {
 
 func (x *DecideRequest) Reset() {
 	*x = DecideRequest{}
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[8]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -742,7 +1530,7 @@ func (x *DecideRequest) String() string {
 func (*DecideRequest) ProtoMessage() {}
 
 func (x *DecideRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[8]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -755,7 +1543,7 @@ func (x *DecideRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DecideRequest.ProtoReflect.Descriptor instead.
 func (*DecideRequest) Descriptor() ([]byte, []int) {
-	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{8}
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *DecideRequest) GetTransferId() string {
@@ -788,7 +1576,7 @@ type DecideResponse struct {
 
 func (x *DecideResponse) Reset() {
 	*x = DecideResponse{}
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[9]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -800,7 +1588,7 @@ func (x *DecideResponse) String() string {
 func (*DecideResponse) ProtoMessage() {}
 
 func (x *DecideResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[9]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -813,7 +1601,7 @@ func (x *DecideResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DecideResponse.ProtoReflect.Descriptor instead.
 func (*DecideResponse) Descriptor() ([]byte, []int) {
-	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{9}
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *DecideResponse) GetState() TransferState {
@@ -833,7 +1621,7 @@ type CommitRequest struct {
 
 func (x *CommitRequest) Reset() {
 	*x = CommitRequest{}
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[10]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -845,7 +1633,7 @@ func (x *CommitRequest) String() string {
 func (*CommitRequest) ProtoMessage() {}
 
 func (x *CommitRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[10]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -858,7 +1646,7 @@ func (x *CommitRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitRequest.ProtoReflect.Descriptor instead.
 func (*CommitRequest) Descriptor() ([]byte, []int) {
-	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{10}
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *CommitRequest) GetTransferId() string {
@@ -884,7 +1672,7 @@ type CommitResponse struct {
 
 func (x *CommitResponse) Reset() {
 	*x = CommitResponse{}
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[11]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -896,7 +1684,7 @@ func (x *CommitResponse) String() string {
 func (*CommitResponse) ProtoMessage() {}
 
 func (x *CommitResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[11]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -909,7 +1697,7 @@ func (x *CommitResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitResponse.ProtoReflect.Descriptor instead.
 func (*CommitResponse) Descriptor() ([]byte, []int) {
-	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{11}
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *CommitResponse) GetState() TransferState {
@@ -929,7 +1717,7 @@ type AbortRequest struct {
 
 func (x *AbortRequest) Reset() {
 	*x = AbortRequest{}
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[12]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -941,7 +1729,7 @@ func (x *AbortRequest) String() string {
 func (*AbortRequest) ProtoMessage() {}
 
 func (x *AbortRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[12]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -954,7 +1742,7 @@ func (x *AbortRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AbortRequest.ProtoReflect.Descriptor instead.
 func (*AbortRequest) Descriptor() ([]byte, []int) {
-	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{12}
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *AbortRequest) GetTransferId() string {
@@ -980,7 +1768,7 @@ type AbortResponse struct {
 
 func (x *AbortResponse) Reset() {
 	*x = AbortResponse{}
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[13]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -992,7 +1780,7 @@ func (x *AbortResponse) String() string {
 func (*AbortResponse) ProtoMessage() {}
 
 func (x *AbortResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[13]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1005,7 +1793,7 @@ func (x *AbortResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AbortResponse.ProtoReflect.Descriptor instead.
 func (*AbortResponse) Descriptor() ([]byte, []int) {
-	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{13}
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *AbortResponse) GetState() TransferState {
@@ -1025,7 +1813,7 @@ type GetDecisionRequest struct {
 
 func (x *GetDecisionRequest) Reset() {
 	*x = GetDecisionRequest{}
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[14]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1037,7 +1825,7 @@ func (x *GetDecisionRequest) String() string {
 func (*GetDecisionRequest) ProtoMessage() {}
 
 func (x *GetDecisionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[14]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1050,7 +1838,7 @@ func (x *GetDecisionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDecisionRequest.ProtoReflect.Descriptor instead.
 func (*GetDecisionRequest) Descriptor() ([]byte, []int) {
-	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{14}
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *GetDecisionRequest) GetTransferId() string {
@@ -1076,7 +1864,7 @@ type GetDecisionResponse struct {
 
 func (x *GetDecisionResponse) Reset() {
 	*x = GetDecisionResponse{}
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[15]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1088,7 +1876,7 @@ func (x *GetDecisionResponse) String() string {
 func (*GetDecisionResponse) ProtoMessage() {}
 
 func (x *GetDecisionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_shard_v1_shard_proto_msgTypes[15]
+	mi := &file_proto_shard_v1_shard_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1101,7 +1889,7 @@ func (x *GetDecisionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDecisionResponse.ProtoReflect.Descriptor instead.
 func (*GetDecisionResponse) Descriptor() ([]byte, []int) {
-	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{15}
+	return file_proto_shard_v1_shard_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *GetDecisionResponse) GetState() TransferState {
@@ -1115,7 +1903,64 @@ var File_proto_shard_v1_shard_proto protoreflect.FileDescriptor
 
 const file_proto_shard_v1_shard_proto_rawDesc = "" +
 	"\n" +
-	"\x1aproto/shard/v1/shard.proto\x12\rkosh.shard.v1\"\x94\x02\n" +
+	"\x1aproto/shard/v1/shard.proto\x12\rkosh.shard.v1\"\x89\x02\n" +
+	"\x0ePaymentRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x120\n" +
+	"\x14requester_account_id\x18\x02 \x01(\tR\x12requesterAccountId\x12(\n" +
+	"\x10payer_account_id\x18\x03 \x01(\tR\x0epayerAccountId\x12!\n" +
+	"\famount_paise\x18\x04 \x01(\x03R\vamountPaise\x12\x14\n" +
+	"\x05state\x18\x05 \x01(\tR\x05state\x121\n" +
+	"\x15created_at_unix_nanos\x18\x06 \x01(\x03R\x12createdAtUnixNanos\x12\x1f\n" +
+	"\vtransfer_id\x18\a \x01(\tR\n" +
+	"transferId\"\x7f\n" +
+	"\x1bCreatePaymentRequestRequest\x12'\n" +
+	"\x0fidempotency_key\x18\x01 \x01(\tR\x0eidempotencyKey\x127\n" +
+	"\arequest\x18\x02 \x01(\v2\x1d.kosh.shard.v1.PaymentRequestR\arequest\"\x8f\x01\n" +
+	"\x1bUpdatePaymentRequestRequest\x12'\n" +
+	"\x0fidempotency_key\x18\x01 \x01(\tR\x0eidempotencyKey\x12\x0e\n" +
+	"\x02id\x18\x02 \x01(\tR\x02id\x12\x16\n" +
+	"\x06action\x18\x03 \x01(\tR\x06action\x12\x1f\n" +
+	"\vtransfer_id\x18\x04 \x01(\tR\n" +
+	"transferId\"Y\n" +
+	"\x1aListPaymentRequestsRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1c\n" +
+	"\tdirection\x18\x02 \x01(\tR\tdirection\"X\n" +
+	"\x1bListPaymentRequestsResponse\x129\n" +
+	"\brequests\x18\x01 \x03(\v2\x1d.kosh.shard.v1.PaymentRequestR\brequests\"6\n" +
+	"\x15GetAccountInfoRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\"@\n" +
+	"\vAccountInfo\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x12\n" +
+	"\x04type\x18\x02 \x01(\tR\x04type\"M\n" +
+	"\bMerchant\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x02 \x01(\tR\taccountId\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\"u\n" +
+	"\x15CreateMerchantRequest\x12'\n" +
+	"\x0fidempotency_key\x18\x01 \x01(\tR\x0eidempotencyKey\x123\n" +
+	"\bmerchant\x18\x02 \x01(\v2\x17.kosh.shard.v1.MerchantR\bmerchant\"$\n" +
+	"\x12GetMerchantRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"\x8e\x01\n" +
+	"\x17ListTransactionsRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12!\n" +
+	"\fbefore_nanos\x18\x02 \x01(\x03R\vbeforeNanos\x12\x1b\n" +
+	"\tbefore_id\x18\x03 \x01(\tR\bbeforeId\x12\x14\n" +
+	"\x05limit\x18\x04 \x01(\x05R\x05limit\"\x92\x01\n" +
+	"\vTransaction\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\vtransfer_id\x18\x02 \x01(\tR\n" +
+	"transferId\x12\x1f\n" +
+	"\vdelta_paise\x18\x03 \x01(\x03R\n" +
+	"deltaPaise\x121\n" +
+	"\x15created_at_unix_nanos\x18\x04 \x01(\x03R\x12createdAtUnixNanos\"u\n" +
+	"\x18ListTransactionsResponse\x12>\n" +
+	"\ftransactions\x18\x01 \x03(\v2\x1a.kosh.shard.v1.TransactionR\ftransactions\x12\x19\n" +
+	"\bhas_more\x18\x02 \x01(\bR\ahasMore\"\x94\x02\n" +
 	"\x14CreateAccountRequest\x12'\n" +
 	"\x0fidempotency_key\x18\x01 \x01(\tR\x0eidempotencyKey\x12\x1d\n" +
 	"\n" +
@@ -1148,7 +1993,7 @@ const file_proto_shard_v1_shard_proto_rawDesc = "" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12#\n" +
 	"\rbalance_paise\x18\x02 \x01(\x03R\fbalancePaise\x12\x1d\n" +
 	"\n" +
-	"held_paise\x18\x03 \x01(\x03R\theldPaise\"\xe6\x01\n" +
+	"held_paise\x18\x03 \x01(\x03R\theldPaise\"\x95\x03\n" +
 	"\x0ePrepareRequest\x12\x1f\n" +
 	"\vtransfer_id\x18\x01 \x01(\tR\n" +
 	"transferId\x12\x1d\n" +
@@ -1156,7 +2001,14 @@ const file_proto_shard_v1_shard_proto_rawDesc = "" +
 	"account_id\x18\x02 \x01(\tR\taccountId\x12!\n" +
 	"\famount_paise\x18\x03 \x01(\x03R\vamountPaise\x12>\n" +
 	"\tdirection\x18\x04 \x01(\x0e2 .kosh.shard.v1.TransferDirectionR\tdirection\x121\n" +
-	"\x15created_at_unix_nanos\x18\x05 \x01(\x03R\x12createdAtUnixNanos\"`\n" +
+	"\x15created_at_unix_nanos\x18\x05 \x01(\x03R\x12createdAtUnixNanos\x12'\n" +
+	"\x0fidempotency_key\x18\x06 \x01(\tR\x0eidempotencyKey\x12&\n" +
+	"\x0ffrom_account_id\x18\a \x01(\tR\rfromAccountId\x12\"\n" +
+	"\rto_account_id\x18\b \x01(\tR\vtoAccountId\x12\x1d\n" +
+	"\n" +
+	"from_shard\x18\t \x01(\tR\tfromShard\x12\x19\n" +
+	"\bto_shard\x18\n" +
+	" \x01(\tR\atoShard\"`\n" +
 	"\x0fPrepareResponse\x12\x19\n" +
 	"\bvote_yes\x18\x01 \x01(\bR\avoteYes\x122\n" +
 	"\x05state\x18\x02 \x01(\x0e2\x1c.kosh.shard.v1.TransferStateR\x05state\"\xa0\x01\n" +
@@ -1202,7 +2054,8 @@ const file_proto_shard_v1_shard_proto_rawDesc = "" +
 	"\x18TRANSFER_STATE_PREPARING\x10\x01\x12\x1c\n" +
 	"\x18TRANSFER_STATE_COMMITTED\x10\x02\x12\x1a\n" +
 	"\x16TRANSFER_STATE_ABORTED\x10\x03\x12\x17\n" +
-	"\x13TRANSFER_STATE_DONE\x10\x042\xfc\x04\n" +
+	"\x13TRANSFER_STATE_DONE\x10\x042\xe1\n" +
+	"\n" +
 	"\fShardService\x12Z\n" +
 	"\rCreateAccount\x12#.kosh.shard.v1.CreateAccountRequest\x1a$.kosh.shard.v1.CreateAccountResponse\x12K\n" +
 	"\bTransfer\x12\x1e.kosh.shard.v1.TransferRequest\x1a\x1f.kosh.shard.v1.TransferResponse\x12Q\n" +
@@ -1212,7 +2065,15 @@ const file_proto_shard_v1_shard_proto_rawDesc = "" +
 	"\x06Decide\x12\x1c.kosh.shard.v1.DecideRequest\x1a\x1d.kosh.shard.v1.DecideResponse\x12E\n" +
 	"\x06Commit\x12\x1c.kosh.shard.v1.CommitRequest\x1a\x1d.kosh.shard.v1.CommitResponse\x12B\n" +
 	"\x05Abort\x12\x1b.kosh.shard.v1.AbortRequest\x1a\x1c.kosh.shard.v1.AbortResponse\x12T\n" +
-	"\vGetDecision\x12!.kosh.shard.v1.GetDecisionRequest\x1a\".kosh.shard.v1.GetDecisionResponseB0Z.github.com/anirvan/kosh/proto/shard/v1;shardv1b\x06proto3"
+	"\vGetDecision\x12!.kosh.shard.v1.GetDecisionRequest\x1a\".kosh.shard.v1.GetDecisionResponse\x12Z\n" +
+	"\x11GetTransferStatus\x12!.kosh.shard.v1.GetDecisionRequest\x1a\".kosh.shard.v1.GetDecisionResponse\x12a\n" +
+	"\x14CreatePaymentRequest\x12*.kosh.shard.v1.CreatePaymentRequestRequest\x1a\x1d.kosh.shard.v1.PaymentRequest\x12a\n" +
+	"\x14UpdatePaymentRequest\x12*.kosh.shard.v1.UpdatePaymentRequestRequest\x1a\x1d.kosh.shard.v1.PaymentRequest\x12l\n" +
+	"\x13ListPaymentRequests\x12).kosh.shard.v1.ListPaymentRequestsRequest\x1a*.kosh.shard.v1.ListPaymentRequestsResponse\x12R\n" +
+	"\x0eGetAccountInfo\x12$.kosh.shard.v1.GetAccountInfoRequest\x1a\x1a.kosh.shard.v1.AccountInfo\x12O\n" +
+	"\x0eCreateMerchant\x12$.kosh.shard.v1.CreateMerchantRequest\x1a\x17.kosh.shard.v1.Merchant\x12I\n" +
+	"\vGetMerchant\x12!.kosh.shard.v1.GetMerchantRequest\x1a\x17.kosh.shard.v1.Merchant\x12c\n" +
+	"\x10ListTransactions\x12&.kosh.shard.v1.ListTransactionsRequest\x1a'.kosh.shard.v1.ListTransactionsResponseB0Z.github.com/anirvan/kosh/proto/shard/v1;shardv1b\x06proto3"
 
 var (
 	file_proto_shard_v1_shard_proto_rawDescOnce sync.Once
@@ -1227,60 +2088,93 @@ func file_proto_shard_v1_shard_proto_rawDescGZIP() []byte {
 }
 
 var file_proto_shard_v1_shard_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_proto_shard_v1_shard_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_proto_shard_v1_shard_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
 var file_proto_shard_v1_shard_proto_goTypes = []any{
-	(AccountType)(0),              // 0: kosh.shard.v1.AccountType
-	(TransferDirection)(0),        // 1: kosh.shard.v1.TransferDirection
-	(TransferDecision)(0),         // 2: kosh.shard.v1.TransferDecision
-	(TransferState)(0),            // 3: kosh.shard.v1.TransferState
-	(*CreateAccountRequest)(nil),  // 4: kosh.shard.v1.CreateAccountRequest
-	(*CreateAccountResponse)(nil), // 5: kosh.shard.v1.CreateAccountResponse
-	(*TransferRequest)(nil),       // 6: kosh.shard.v1.TransferRequest
-	(*TransferResponse)(nil),      // 7: kosh.shard.v1.TransferResponse
-	(*GetBalanceRequest)(nil),     // 8: kosh.shard.v1.GetBalanceRequest
-	(*GetBalanceResponse)(nil),    // 9: kosh.shard.v1.GetBalanceResponse
-	(*PrepareRequest)(nil),        // 10: kosh.shard.v1.PrepareRequest
-	(*PrepareResponse)(nil),       // 11: kosh.shard.v1.PrepareResponse
-	(*DecideRequest)(nil),         // 12: kosh.shard.v1.DecideRequest
-	(*DecideResponse)(nil),        // 13: kosh.shard.v1.DecideResponse
-	(*CommitRequest)(nil),         // 14: kosh.shard.v1.CommitRequest
-	(*CommitResponse)(nil),        // 15: kosh.shard.v1.CommitResponse
-	(*AbortRequest)(nil),          // 16: kosh.shard.v1.AbortRequest
-	(*AbortResponse)(nil),         // 17: kosh.shard.v1.AbortResponse
-	(*GetDecisionRequest)(nil),    // 18: kosh.shard.v1.GetDecisionRequest
-	(*GetDecisionResponse)(nil),   // 19: kosh.shard.v1.GetDecisionResponse
+	(AccountType)(0),                    // 0: kosh.shard.v1.AccountType
+	(TransferDirection)(0),              // 1: kosh.shard.v1.TransferDirection
+	(TransferDecision)(0),               // 2: kosh.shard.v1.TransferDecision
+	(TransferState)(0),                  // 3: kosh.shard.v1.TransferState
+	(*PaymentRequest)(nil),              // 4: kosh.shard.v1.PaymentRequest
+	(*CreatePaymentRequestRequest)(nil), // 5: kosh.shard.v1.CreatePaymentRequestRequest
+	(*UpdatePaymentRequestRequest)(nil), // 6: kosh.shard.v1.UpdatePaymentRequestRequest
+	(*ListPaymentRequestsRequest)(nil),  // 7: kosh.shard.v1.ListPaymentRequestsRequest
+	(*ListPaymentRequestsResponse)(nil), // 8: kosh.shard.v1.ListPaymentRequestsResponse
+	(*GetAccountInfoRequest)(nil),       // 9: kosh.shard.v1.GetAccountInfoRequest
+	(*AccountInfo)(nil),                 // 10: kosh.shard.v1.AccountInfo
+	(*Merchant)(nil),                    // 11: kosh.shard.v1.Merchant
+	(*CreateMerchantRequest)(nil),       // 12: kosh.shard.v1.CreateMerchantRequest
+	(*GetMerchantRequest)(nil),          // 13: kosh.shard.v1.GetMerchantRequest
+	(*ListTransactionsRequest)(nil),     // 14: kosh.shard.v1.ListTransactionsRequest
+	(*Transaction)(nil),                 // 15: kosh.shard.v1.Transaction
+	(*ListTransactionsResponse)(nil),    // 16: kosh.shard.v1.ListTransactionsResponse
+	(*CreateAccountRequest)(nil),        // 17: kosh.shard.v1.CreateAccountRequest
+	(*CreateAccountResponse)(nil),       // 18: kosh.shard.v1.CreateAccountResponse
+	(*TransferRequest)(nil),             // 19: kosh.shard.v1.TransferRequest
+	(*TransferResponse)(nil),            // 20: kosh.shard.v1.TransferResponse
+	(*GetBalanceRequest)(nil),           // 21: kosh.shard.v1.GetBalanceRequest
+	(*GetBalanceResponse)(nil),          // 22: kosh.shard.v1.GetBalanceResponse
+	(*PrepareRequest)(nil),              // 23: kosh.shard.v1.PrepareRequest
+	(*PrepareResponse)(nil),             // 24: kosh.shard.v1.PrepareResponse
+	(*DecideRequest)(nil),               // 25: kosh.shard.v1.DecideRequest
+	(*DecideResponse)(nil),              // 26: kosh.shard.v1.DecideResponse
+	(*CommitRequest)(nil),               // 27: kosh.shard.v1.CommitRequest
+	(*CommitResponse)(nil),              // 28: kosh.shard.v1.CommitResponse
+	(*AbortRequest)(nil),                // 29: kosh.shard.v1.AbortRequest
+	(*AbortResponse)(nil),               // 30: kosh.shard.v1.AbortResponse
+	(*GetDecisionRequest)(nil),          // 31: kosh.shard.v1.GetDecisionRequest
+	(*GetDecisionResponse)(nil),         // 32: kosh.shard.v1.GetDecisionResponse
 }
 var file_proto_shard_v1_shard_proto_depIdxs = []int32{
-	0,  // 0: kosh.shard.v1.CreateAccountRequest.type:type_name -> kosh.shard.v1.AccountType
-	3,  // 1: kosh.shard.v1.TransferResponse.state:type_name -> kosh.shard.v1.TransferState
-	1,  // 2: kosh.shard.v1.PrepareRequest.direction:type_name -> kosh.shard.v1.TransferDirection
-	3,  // 3: kosh.shard.v1.PrepareResponse.state:type_name -> kosh.shard.v1.TransferState
-	2,  // 4: kosh.shard.v1.DecideRequest.decision:type_name -> kosh.shard.v1.TransferDecision
-	3,  // 5: kosh.shard.v1.DecideResponse.state:type_name -> kosh.shard.v1.TransferState
-	3,  // 6: kosh.shard.v1.CommitResponse.state:type_name -> kosh.shard.v1.TransferState
-	3,  // 7: kosh.shard.v1.AbortResponse.state:type_name -> kosh.shard.v1.TransferState
-	3,  // 8: kosh.shard.v1.GetDecisionResponse.state:type_name -> kosh.shard.v1.TransferState
-	4,  // 9: kosh.shard.v1.ShardService.CreateAccount:input_type -> kosh.shard.v1.CreateAccountRequest
-	6,  // 10: kosh.shard.v1.ShardService.Transfer:input_type -> kosh.shard.v1.TransferRequest
-	8,  // 11: kosh.shard.v1.ShardService.GetBalance:input_type -> kosh.shard.v1.GetBalanceRequest
-	10, // 12: kosh.shard.v1.ShardService.Prepare:input_type -> kosh.shard.v1.PrepareRequest
-	12, // 13: kosh.shard.v1.ShardService.Decide:input_type -> kosh.shard.v1.DecideRequest
-	14, // 14: kosh.shard.v1.ShardService.Commit:input_type -> kosh.shard.v1.CommitRequest
-	16, // 15: kosh.shard.v1.ShardService.Abort:input_type -> kosh.shard.v1.AbortRequest
-	18, // 16: kosh.shard.v1.ShardService.GetDecision:input_type -> kosh.shard.v1.GetDecisionRequest
-	5,  // 17: kosh.shard.v1.ShardService.CreateAccount:output_type -> kosh.shard.v1.CreateAccountResponse
-	7,  // 18: kosh.shard.v1.ShardService.Transfer:output_type -> kosh.shard.v1.TransferResponse
-	9,  // 19: kosh.shard.v1.ShardService.GetBalance:output_type -> kosh.shard.v1.GetBalanceResponse
-	11, // 20: kosh.shard.v1.ShardService.Prepare:output_type -> kosh.shard.v1.PrepareResponse
-	13, // 21: kosh.shard.v1.ShardService.Decide:output_type -> kosh.shard.v1.DecideResponse
-	15, // 22: kosh.shard.v1.ShardService.Commit:output_type -> kosh.shard.v1.CommitResponse
-	17, // 23: kosh.shard.v1.ShardService.Abort:output_type -> kosh.shard.v1.AbortResponse
-	19, // 24: kosh.shard.v1.ShardService.GetDecision:output_type -> kosh.shard.v1.GetDecisionResponse
-	17, // [17:25] is the sub-list for method output_type
-	9,  // [9:17] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	4,  // 0: kosh.shard.v1.CreatePaymentRequestRequest.request:type_name -> kosh.shard.v1.PaymentRequest
+	4,  // 1: kosh.shard.v1.ListPaymentRequestsResponse.requests:type_name -> kosh.shard.v1.PaymentRequest
+	11, // 2: kosh.shard.v1.CreateMerchantRequest.merchant:type_name -> kosh.shard.v1.Merchant
+	15, // 3: kosh.shard.v1.ListTransactionsResponse.transactions:type_name -> kosh.shard.v1.Transaction
+	0,  // 4: kosh.shard.v1.CreateAccountRequest.type:type_name -> kosh.shard.v1.AccountType
+	3,  // 5: kosh.shard.v1.TransferResponse.state:type_name -> kosh.shard.v1.TransferState
+	1,  // 6: kosh.shard.v1.PrepareRequest.direction:type_name -> kosh.shard.v1.TransferDirection
+	3,  // 7: kosh.shard.v1.PrepareResponse.state:type_name -> kosh.shard.v1.TransferState
+	2,  // 8: kosh.shard.v1.DecideRequest.decision:type_name -> kosh.shard.v1.TransferDecision
+	3,  // 9: kosh.shard.v1.DecideResponse.state:type_name -> kosh.shard.v1.TransferState
+	3,  // 10: kosh.shard.v1.CommitResponse.state:type_name -> kosh.shard.v1.TransferState
+	3,  // 11: kosh.shard.v1.AbortResponse.state:type_name -> kosh.shard.v1.TransferState
+	3,  // 12: kosh.shard.v1.GetDecisionResponse.state:type_name -> kosh.shard.v1.TransferState
+	17, // 13: kosh.shard.v1.ShardService.CreateAccount:input_type -> kosh.shard.v1.CreateAccountRequest
+	19, // 14: kosh.shard.v1.ShardService.Transfer:input_type -> kosh.shard.v1.TransferRequest
+	21, // 15: kosh.shard.v1.ShardService.GetBalance:input_type -> kosh.shard.v1.GetBalanceRequest
+	23, // 16: kosh.shard.v1.ShardService.Prepare:input_type -> kosh.shard.v1.PrepareRequest
+	25, // 17: kosh.shard.v1.ShardService.Decide:input_type -> kosh.shard.v1.DecideRequest
+	27, // 18: kosh.shard.v1.ShardService.Commit:input_type -> kosh.shard.v1.CommitRequest
+	29, // 19: kosh.shard.v1.ShardService.Abort:input_type -> kosh.shard.v1.AbortRequest
+	31, // 20: kosh.shard.v1.ShardService.GetDecision:input_type -> kosh.shard.v1.GetDecisionRequest
+	31, // 21: kosh.shard.v1.ShardService.GetTransferStatus:input_type -> kosh.shard.v1.GetDecisionRequest
+	5,  // 22: kosh.shard.v1.ShardService.CreatePaymentRequest:input_type -> kosh.shard.v1.CreatePaymentRequestRequest
+	6,  // 23: kosh.shard.v1.ShardService.UpdatePaymentRequest:input_type -> kosh.shard.v1.UpdatePaymentRequestRequest
+	7,  // 24: kosh.shard.v1.ShardService.ListPaymentRequests:input_type -> kosh.shard.v1.ListPaymentRequestsRequest
+	9,  // 25: kosh.shard.v1.ShardService.GetAccountInfo:input_type -> kosh.shard.v1.GetAccountInfoRequest
+	12, // 26: kosh.shard.v1.ShardService.CreateMerchant:input_type -> kosh.shard.v1.CreateMerchantRequest
+	13, // 27: kosh.shard.v1.ShardService.GetMerchant:input_type -> kosh.shard.v1.GetMerchantRequest
+	14, // 28: kosh.shard.v1.ShardService.ListTransactions:input_type -> kosh.shard.v1.ListTransactionsRequest
+	18, // 29: kosh.shard.v1.ShardService.CreateAccount:output_type -> kosh.shard.v1.CreateAccountResponse
+	20, // 30: kosh.shard.v1.ShardService.Transfer:output_type -> kosh.shard.v1.TransferResponse
+	22, // 31: kosh.shard.v1.ShardService.GetBalance:output_type -> kosh.shard.v1.GetBalanceResponse
+	24, // 32: kosh.shard.v1.ShardService.Prepare:output_type -> kosh.shard.v1.PrepareResponse
+	26, // 33: kosh.shard.v1.ShardService.Decide:output_type -> kosh.shard.v1.DecideResponse
+	28, // 34: kosh.shard.v1.ShardService.Commit:output_type -> kosh.shard.v1.CommitResponse
+	30, // 35: kosh.shard.v1.ShardService.Abort:output_type -> kosh.shard.v1.AbortResponse
+	32, // 36: kosh.shard.v1.ShardService.GetDecision:output_type -> kosh.shard.v1.GetDecisionResponse
+	32, // 37: kosh.shard.v1.ShardService.GetTransferStatus:output_type -> kosh.shard.v1.GetDecisionResponse
+	4,  // 38: kosh.shard.v1.ShardService.CreatePaymentRequest:output_type -> kosh.shard.v1.PaymentRequest
+	4,  // 39: kosh.shard.v1.ShardService.UpdatePaymentRequest:output_type -> kosh.shard.v1.PaymentRequest
+	8,  // 40: kosh.shard.v1.ShardService.ListPaymentRequests:output_type -> kosh.shard.v1.ListPaymentRequestsResponse
+	10, // 41: kosh.shard.v1.ShardService.GetAccountInfo:output_type -> kosh.shard.v1.AccountInfo
+	11, // 42: kosh.shard.v1.ShardService.CreateMerchant:output_type -> kosh.shard.v1.Merchant
+	11, // 43: kosh.shard.v1.ShardService.GetMerchant:output_type -> kosh.shard.v1.Merchant
+	16, // 44: kosh.shard.v1.ShardService.ListTransactions:output_type -> kosh.shard.v1.ListTransactionsResponse
+	29, // [29:45] is the sub-list for method output_type
+	13, // [13:29] is the sub-list for method input_type
+	13, // [13:13] is the sub-list for extension type_name
+	13, // [13:13] is the sub-list for extension extendee
+	0,  // [0:13] is the sub-list for field type_name
 }
 
 func init() { file_proto_shard_v1_shard_proto_init() }
@@ -1294,7 +2188,7 @@ func file_proto_shard_v1_shard_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_shard_v1_shard_proto_rawDesc), len(file_proto_shard_v1_shard_proto_rawDesc)),
 			NumEnums:      4,
-			NumMessages:   16,
+			NumMessages:   29,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

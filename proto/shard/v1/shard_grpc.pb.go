@@ -19,14 +19,22 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ShardService_CreateAccount_FullMethodName = "/kosh.shard.v1.ShardService/CreateAccount"
-	ShardService_Transfer_FullMethodName      = "/kosh.shard.v1.ShardService/Transfer"
-	ShardService_GetBalance_FullMethodName    = "/kosh.shard.v1.ShardService/GetBalance"
-	ShardService_Prepare_FullMethodName       = "/kosh.shard.v1.ShardService/Prepare"
-	ShardService_Decide_FullMethodName        = "/kosh.shard.v1.ShardService/Decide"
-	ShardService_Commit_FullMethodName        = "/kosh.shard.v1.ShardService/Commit"
-	ShardService_Abort_FullMethodName         = "/kosh.shard.v1.ShardService/Abort"
-	ShardService_GetDecision_FullMethodName   = "/kosh.shard.v1.ShardService/GetDecision"
+	ShardService_CreateAccount_FullMethodName        = "/kosh.shard.v1.ShardService/CreateAccount"
+	ShardService_Transfer_FullMethodName             = "/kosh.shard.v1.ShardService/Transfer"
+	ShardService_GetBalance_FullMethodName           = "/kosh.shard.v1.ShardService/GetBalance"
+	ShardService_Prepare_FullMethodName              = "/kosh.shard.v1.ShardService/Prepare"
+	ShardService_Decide_FullMethodName               = "/kosh.shard.v1.ShardService/Decide"
+	ShardService_Commit_FullMethodName               = "/kosh.shard.v1.ShardService/Commit"
+	ShardService_Abort_FullMethodName                = "/kosh.shard.v1.ShardService/Abort"
+	ShardService_GetDecision_FullMethodName          = "/kosh.shard.v1.ShardService/GetDecision"
+	ShardService_GetTransferStatus_FullMethodName    = "/kosh.shard.v1.ShardService/GetTransferStatus"
+	ShardService_CreatePaymentRequest_FullMethodName = "/kosh.shard.v1.ShardService/CreatePaymentRequest"
+	ShardService_UpdatePaymentRequest_FullMethodName = "/kosh.shard.v1.ShardService/UpdatePaymentRequest"
+	ShardService_ListPaymentRequests_FullMethodName  = "/kosh.shard.v1.ShardService/ListPaymentRequests"
+	ShardService_GetAccountInfo_FullMethodName       = "/kosh.shard.v1.ShardService/GetAccountInfo"
+	ShardService_CreateMerchant_FullMethodName       = "/kosh.shard.v1.ShardService/CreateMerchant"
+	ShardService_GetMerchant_FullMethodName          = "/kosh.shard.v1.ShardService/GetMerchant"
+	ShardService_ListTransactions_FullMethodName     = "/kosh.shard.v1.ShardService/ListTransactions"
 )
 
 // ShardServiceClient is the client API for ShardService service.
@@ -41,6 +49,14 @@ type ShardServiceClient interface {
 	Commit(ctx context.Context, in *CommitRequest, opts ...grpc.CallOption) (*CommitResponse, error)
 	Abort(ctx context.Context, in *AbortRequest, opts ...grpc.CallOption) (*AbortResponse, error)
 	GetDecision(ctx context.Context, in *GetDecisionRequest, opts ...grpc.CallOption) (*GetDecisionResponse, error)
+	GetTransferStatus(ctx context.Context, in *GetDecisionRequest, opts ...grpc.CallOption) (*GetDecisionResponse, error)
+	CreatePaymentRequest(ctx context.Context, in *CreatePaymentRequestRequest, opts ...grpc.CallOption) (*PaymentRequest, error)
+	UpdatePaymentRequest(ctx context.Context, in *UpdatePaymentRequestRequest, opts ...grpc.CallOption) (*PaymentRequest, error)
+	ListPaymentRequests(ctx context.Context, in *ListPaymentRequestsRequest, opts ...grpc.CallOption) (*ListPaymentRequestsResponse, error)
+	GetAccountInfo(ctx context.Context, in *GetAccountInfoRequest, opts ...grpc.CallOption) (*AccountInfo, error)
+	CreateMerchant(ctx context.Context, in *CreateMerchantRequest, opts ...grpc.CallOption) (*Merchant, error)
+	GetMerchant(ctx context.Context, in *GetMerchantRequest, opts ...grpc.CallOption) (*Merchant, error)
+	ListTransactions(ctx context.Context, in *ListTransactionsRequest, opts ...grpc.CallOption) (*ListTransactionsResponse, error)
 }
 
 type shardServiceClient struct {
@@ -131,6 +147,86 @@ func (c *shardServiceClient) GetDecision(ctx context.Context, in *GetDecisionReq
 	return out, nil
 }
 
+func (c *shardServiceClient) GetTransferStatus(ctx context.Context, in *GetDecisionRequest, opts ...grpc.CallOption) (*GetDecisionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetDecisionResponse)
+	err := c.cc.Invoke(ctx, ShardService_GetTransferStatus_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *shardServiceClient) CreatePaymentRequest(ctx context.Context, in *CreatePaymentRequestRequest, opts ...grpc.CallOption) (*PaymentRequest, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PaymentRequest)
+	err := c.cc.Invoke(ctx, ShardService_CreatePaymentRequest_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *shardServiceClient) UpdatePaymentRequest(ctx context.Context, in *UpdatePaymentRequestRequest, opts ...grpc.CallOption) (*PaymentRequest, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PaymentRequest)
+	err := c.cc.Invoke(ctx, ShardService_UpdatePaymentRequest_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *shardServiceClient) ListPaymentRequests(ctx context.Context, in *ListPaymentRequestsRequest, opts ...grpc.CallOption) (*ListPaymentRequestsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListPaymentRequestsResponse)
+	err := c.cc.Invoke(ctx, ShardService_ListPaymentRequests_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *shardServiceClient) GetAccountInfo(ctx context.Context, in *GetAccountInfoRequest, opts ...grpc.CallOption) (*AccountInfo, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AccountInfo)
+	err := c.cc.Invoke(ctx, ShardService_GetAccountInfo_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *shardServiceClient) CreateMerchant(ctx context.Context, in *CreateMerchantRequest, opts ...grpc.CallOption) (*Merchant, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Merchant)
+	err := c.cc.Invoke(ctx, ShardService_CreateMerchant_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *shardServiceClient) GetMerchant(ctx context.Context, in *GetMerchantRequest, opts ...grpc.CallOption) (*Merchant, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Merchant)
+	err := c.cc.Invoke(ctx, ShardService_GetMerchant_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *shardServiceClient) ListTransactions(ctx context.Context, in *ListTransactionsRequest, opts ...grpc.CallOption) (*ListTransactionsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListTransactionsResponse)
+	err := c.cc.Invoke(ctx, ShardService_ListTransactions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ShardServiceServer is the server API for ShardService service.
 // All implementations must embed UnimplementedShardServiceServer
 // for forward compatibility.
@@ -143,6 +239,14 @@ type ShardServiceServer interface {
 	Commit(context.Context, *CommitRequest) (*CommitResponse, error)
 	Abort(context.Context, *AbortRequest) (*AbortResponse, error)
 	GetDecision(context.Context, *GetDecisionRequest) (*GetDecisionResponse, error)
+	GetTransferStatus(context.Context, *GetDecisionRequest) (*GetDecisionResponse, error)
+	CreatePaymentRequest(context.Context, *CreatePaymentRequestRequest) (*PaymentRequest, error)
+	UpdatePaymentRequest(context.Context, *UpdatePaymentRequestRequest) (*PaymentRequest, error)
+	ListPaymentRequests(context.Context, *ListPaymentRequestsRequest) (*ListPaymentRequestsResponse, error)
+	GetAccountInfo(context.Context, *GetAccountInfoRequest) (*AccountInfo, error)
+	CreateMerchant(context.Context, *CreateMerchantRequest) (*Merchant, error)
+	GetMerchant(context.Context, *GetMerchantRequest) (*Merchant, error)
+	ListTransactions(context.Context, *ListTransactionsRequest) (*ListTransactionsResponse, error)
 	mustEmbedUnimplementedShardServiceServer()
 }
 
@@ -176,6 +280,30 @@ func (UnimplementedShardServiceServer) Abort(context.Context, *AbortRequest) (*A
 }
 func (UnimplementedShardServiceServer) GetDecision(context.Context, *GetDecisionRequest) (*GetDecisionResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetDecision not implemented")
+}
+func (UnimplementedShardServiceServer) GetTransferStatus(context.Context, *GetDecisionRequest) (*GetDecisionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetTransferStatus not implemented")
+}
+func (UnimplementedShardServiceServer) CreatePaymentRequest(context.Context, *CreatePaymentRequestRequest) (*PaymentRequest, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreatePaymentRequest not implemented")
+}
+func (UnimplementedShardServiceServer) UpdatePaymentRequest(context.Context, *UpdatePaymentRequestRequest) (*PaymentRequest, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdatePaymentRequest not implemented")
+}
+func (UnimplementedShardServiceServer) ListPaymentRequests(context.Context, *ListPaymentRequestsRequest) (*ListPaymentRequestsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListPaymentRequests not implemented")
+}
+func (UnimplementedShardServiceServer) GetAccountInfo(context.Context, *GetAccountInfoRequest) (*AccountInfo, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAccountInfo not implemented")
+}
+func (UnimplementedShardServiceServer) CreateMerchant(context.Context, *CreateMerchantRequest) (*Merchant, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateMerchant not implemented")
+}
+func (UnimplementedShardServiceServer) GetMerchant(context.Context, *GetMerchantRequest) (*Merchant, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMerchant not implemented")
+}
+func (UnimplementedShardServiceServer) ListTransactions(context.Context, *ListTransactionsRequest) (*ListTransactionsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTransactions not implemented")
 }
 func (UnimplementedShardServiceServer) mustEmbedUnimplementedShardServiceServer() {}
 func (UnimplementedShardServiceServer) testEmbeddedByValue()                      {}
@@ -342,6 +470,150 @@ func _ShardService_GetDecision_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ShardService_GetTransferStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetDecisionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ShardServiceServer).GetTransferStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ShardService_GetTransferStatus_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ShardServiceServer).GetTransferStatus(ctx, req.(*GetDecisionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ShardService_CreatePaymentRequest_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreatePaymentRequestRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ShardServiceServer).CreatePaymentRequest(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ShardService_CreatePaymentRequest_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ShardServiceServer).CreatePaymentRequest(ctx, req.(*CreatePaymentRequestRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ShardService_UpdatePaymentRequest_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdatePaymentRequestRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ShardServiceServer).UpdatePaymentRequest(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ShardService_UpdatePaymentRequest_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ShardServiceServer).UpdatePaymentRequest(ctx, req.(*UpdatePaymentRequestRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ShardService_ListPaymentRequests_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPaymentRequestsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ShardServiceServer).ListPaymentRequests(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ShardService_ListPaymentRequests_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ShardServiceServer).ListPaymentRequests(ctx, req.(*ListPaymentRequestsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ShardService_GetAccountInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetAccountInfoRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ShardServiceServer).GetAccountInfo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ShardService_GetAccountInfo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ShardServiceServer).GetAccountInfo(ctx, req.(*GetAccountInfoRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ShardService_CreateMerchant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateMerchantRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ShardServiceServer).CreateMerchant(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ShardService_CreateMerchant_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ShardServiceServer).CreateMerchant(ctx, req.(*CreateMerchantRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ShardService_GetMerchant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetMerchantRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ShardServiceServer).GetMerchant(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ShardService_GetMerchant_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ShardServiceServer).GetMerchant(ctx, req.(*GetMerchantRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ShardService_ListTransactions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListTransactionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ShardServiceServer).ListTransactions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ShardService_ListTransactions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ShardServiceServer).ListTransactions(ctx, req.(*ListTransactionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ShardService_ServiceDesc is the grpc.ServiceDesc for ShardService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -380,6 +652,38 @@ var ShardService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetDecision",
 			Handler:    _ShardService_GetDecision_Handler,
+		},
+		{
+			MethodName: "GetTransferStatus",
+			Handler:    _ShardService_GetTransferStatus_Handler,
+		},
+		{
+			MethodName: "CreatePaymentRequest",
+			Handler:    _ShardService_CreatePaymentRequest_Handler,
+		},
+		{
+			MethodName: "UpdatePaymentRequest",
+			Handler:    _ShardService_UpdatePaymentRequest_Handler,
+		},
+		{
+			MethodName: "ListPaymentRequests",
+			Handler:    _ShardService_ListPaymentRequests_Handler,
+		},
+		{
+			MethodName: "GetAccountInfo",
+			Handler:    _ShardService_GetAccountInfo_Handler,
+		},
+		{
+			MethodName: "CreateMerchant",
+			Handler:    _ShardService_CreateMerchant_Handler,
+		},
+		{
+			MethodName: "GetMerchant",
+			Handler:    _ShardService_GetMerchant_Handler,
+		},
+		{
+			MethodName: "ListTransactions",
+			Handler:    _ShardService_ListTransactions_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -60,6 +60,9 @@ func Check(snapshot Snapshot, expectedTotalPaise int64, nowNanos, maxHoldAgeNano
 			problems = append(problems, fmt.Sprintf("account %q held amount %d does not match active debit holds %s", account.ID, account.HeldPaise, held.String()))
 		}
 	}
+	crossIDs, transit, crossProblems := checkCross(snapshot.Transfers, snapshot.Entries)
+	total.Add(total, transit)
+	problems = append(problems, crossProblems...)
 	if total.Cmp(big.NewInt(expectedTotalPaise)) != 0 {
 		problems = append(problems, fmt.Sprintf("money total is %s paise; expected %d", total.String(), expectedTotalPaise))
 	}
@@ -69,6 +72,9 @@ func Check(snapshot Snapshot, expectedTotalPaise int64, nowNanos, maxHoldAgeNano
 		entriesByTransfer[entry.TransferID] = append(entriesByTransfer[entry.TransferID], entry)
 	}
 	for transferID, entries := range entriesByTransfer {
+		if crossIDs[transferID] {
+			continue
+		}
 		if len(entries) != 2 {
 			problems = append(problems, fmt.Sprintf("transfer %q has %d ledger entries; expected 2", transferID, len(entries)))
 			continue
