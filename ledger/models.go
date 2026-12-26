@@ -21,10 +21,30 @@ type TransferResult struct {
 }
 
 type Snapshot struct {
-	Accounts           []Account
-	Holds              []Hold
-	Entries            []LedgerEntry
-	IdempotencyRecords []IdempotencyRecord
+	Merchants             []Merchant
+	PaymentRequests       []PaymentRequest
+	PaymentRequestResults []PaymentRequestResult
+	Transfers             []TransferRecord
+	Accounts              []Account
+	Holds                 []Hold
+	Entries               []LedgerEntry
+	IdempotencyRecords    []IdempotencyRecord
+}
+
+type Merchant struct {
+	ID, AccountID, Name, IdempotencyKey string
+}
+
+// PaymentRequest is owned by the requester account's shard.
+type PaymentRequest struct {
+	ID, RequesterAccountID, PayerAccountID string
+	AmountPaise, CreatedAtNanos            int64
+	State, TransferID                      string
+}
+
+type PaymentRequestResult struct {
+	Key, Fingerprint string
+	Request          PaymentRequest
 }
 
 // Account stores balances as integer paise. Held is the amount reserved for
@@ -93,6 +113,8 @@ type IdempotencyRecord struct {
 
 // TransferRecord tracks the coordinator's durable view of a transfer.
 type TransferRecord struct {
+	IdempotencyKey string
+	Direction      TransferDirection
 	ID             string
 	FromAccountID  string
 	ToAccountID    string

@@ -99,6 +99,10 @@ func (c *Cluster) connectAllLocked() {
 }
 
 func (c *Cluster) WaitForLeader(ctx context.Context) (int, error) {
+	return c.waitForLeader(ctx, true)
+}
+
+func (c *Cluster) waitForLeader(ctx context.Context, verify bool) (int, error) {
 	ticker := time.NewTicker(20 * time.Millisecond)
 	defer ticker.Stop()
 	for {
@@ -117,7 +121,7 @@ func (c *Cluster) WaitForLeader(ctx context.Context) (int, error) {
 		}
 		c.mu.RUnlock()
 		for _, candidate := range candidates {
-			if candidate.raft.VerifyLeader().Error() == nil {
+			if !verify || candidate.raft.VerifyLeader().Error() == nil {
 				return candidate.index, nil
 			}
 		}
@@ -140,7 +144,7 @@ func (c *Cluster) Apply(ctx context.Context, command shard.Command) (shard.Comma
 		if err := ctx.Err(); err != nil {
 			return shard.CommandResponse{}, err
 		}
-		leader, err := c.WaitForLeader(ctx)
+		leader, err := c.waitForLeader(ctx, false)
 		if err != nil {
 			return shard.CommandResponse{}, err
 		}
@@ -347,4 +351,15 @@ func (c *Cluster) Close() {
 	for _, transport := range transports {
 		_ = transport.Close()
 	}
+}
+
+// Service returns the shard RPC service for a running node.
+func (c *Cluster) Service(index int, lookups ...shard.DecisionLookup) (*shard.Service, error) {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	if index < 0 || index >= len(c.nodes) || c.nodes[index].raft == nil {
+		return nil, fmt.Errorf("node %d is not running", index)
+	}
+	n := c.nodes[index]
+	return shard.NewService(n.raft, n.state, lookups...), nil
 }

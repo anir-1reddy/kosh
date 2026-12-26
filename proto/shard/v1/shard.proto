@@ -13,6 +13,60 @@ service ShardService {
   rpc Commit(CommitRequest) returns (CommitResponse);
   rpc Abort(AbortRequest) returns (AbortResponse);
   rpc GetDecision(GetDecisionRequest) returns (GetDecisionResponse);
+  rpc GetTransferStatus(GetDecisionRequest) returns (GetDecisionResponse);
+  rpc CreatePaymentRequest(CreatePaymentRequestRequest) returns (PaymentRequest);
+  rpc UpdatePaymentRequest(UpdatePaymentRequestRequest) returns (PaymentRequest);
+  rpc ListPaymentRequests(ListPaymentRequestsRequest) returns (ListPaymentRequestsResponse);
+  rpc GetAccountInfo(GetAccountInfoRequest) returns (AccountInfo);
+  rpc CreateMerchant(CreateMerchantRequest) returns (Merchant);
+  rpc GetMerchant(GetMerchantRequest) returns (Merchant);
+  rpc ListTransactions(ListTransactionsRequest) returns (ListTransactionsResponse);
+}
+
+message PaymentRequest {
+  string id = 1;
+  string requester_account_id = 2;
+  string payer_account_id = 3;
+  int64 amount_paise = 4;
+  string state = 5;
+  int64 created_at_unix_nanos = 6;
+  string transfer_id = 7;
+}
+message CreatePaymentRequestRequest {
+  string idempotency_key = 1;
+  PaymentRequest request = 2;
+}
+message UpdatePaymentRequestRequest {
+  string idempotency_key = 1;
+  string id = 2;
+  string action = 3;
+  string transfer_id = 4;
+}
+message ListPaymentRequestsRequest {
+  string account_id = 1;
+  string direction = 2;
+}
+message ListPaymentRequestsResponse { repeated PaymentRequest requests = 1; }
+message GetAccountInfoRequest { string account_id = 1; }
+message AccountInfo { string account_id = 1; string type = 2; }
+message Merchant { string id = 1; string account_id = 2; string name = 3; }
+message CreateMerchantRequest { string idempotency_key = 1; Merchant merchant = 2; }
+message GetMerchantRequest { string id = 1; }
+message ListTransactionsRequest {
+  string account_id = 1;
+  int64 before_nanos = 2;
+  string before_id = 3;
+  int32 limit = 4;
+}
+message Transaction {
+  string id = 1;
+  string transfer_id = 2;
+  int64 delta_paise = 3;
+  int64 created_at_unix_nanos = 4;
+}
+message ListTransactionsResponse {
+  repeated Transaction transactions = 1;
+  bool has_more = 2;
 }
 
 enum AccountType {
@@ -84,6 +138,11 @@ message PrepareRequest {
   int64 amount_paise = 3;
   TransferDirection direction = 4;
   int64 created_at_unix_nanos = 5;
+  string idempotency_key = 6;
+  string from_account_id = 7;
+  string to_account_id = 8;
+  string from_shard = 9;
+  string to_shard = 10;
 }
 
 message PrepareResponse {

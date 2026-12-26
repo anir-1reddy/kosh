@@ -25,11 +25,16 @@ var (
 
 // MemoryStore is a concurrency-safe in-memory implementation of Ledger.
 type MemoryStore struct {
-	mu          sync.RWMutex
-	accounts    map[string]Account
-	holds       []Hold
-	entries     []LedgerEntry
-	idempotency map[string]idempotencyRequest
+	merchants       map[string]Merchant
+	merchantKeys    map[string]string
+	paymentRequests map[string]PaymentRequest
+	requestResults  map[string]PaymentRequestResult
+	transfers       map[string]TransferRecord
+	mu              sync.RWMutex
+	accounts        map[string]Account
+	holds           []Hold
+	entries         []LedgerEntry
+	idempotency     map[string]idempotencyRequest
 }
 
 type idempotencyRequest struct {
@@ -42,8 +47,13 @@ var _ Ledger = (*MemoryStore)(nil)
 
 func NewMemoryStore() *MemoryStore {
 	return &MemoryStore{
-		accounts:    make(map[string]Account),
-		idempotency: make(map[string]idempotencyRequest),
+		merchants:       make(map[string]Merchant),
+		merchantKeys:    make(map[string]string),
+		paymentRequests: make(map[string]PaymentRequest),
+		requestResults:  make(map[string]PaymentRequestResult),
+		transfers:       make(map[string]TransferRecord),
+		accounts:        make(map[string]Account),
+		idempotency:     make(map[string]idempotencyRequest),
 	}
 }
 
@@ -154,7 +164,7 @@ func (m *MemoryStore) TransferAt(ctx context.Context, idempotencyKey, fromAccoun
 	if from.BalancePaise < amountPaise {
 		return TransferResult{}, ErrInsufficientFunds
 	}
-	if amountPaise > (1<<63-1)-to.BalancePaise {
+	if !m.canCreditLocked(toAccountID, amountPaise) {
 		return TransferResult{}, ErrBalanceOverflow
 	}
 
@@ -208,11 +218,50 @@ func (m *MemoryStore) Snapshot(ctx context.Context) (Snapshot, error) {
 		}
 		idempotencyRecords = append(idempotencyRecords, record)
 	}
-	return Snapshot{Accounts: accounts, Holds: holds, Entries: entries, IdempotencyRecords: idempotencyRecords}, nil
+	requests, results := m.requestSnapshotLocked()
+	return Snapshot{Merchants: m.merchantSnapshotLocked(), PaymentRequests: requests, PaymentRequestResults: results, Transfers: m.transferRecordsLocked(), Accounts: accounts, Holds: holds, Entries: entries, IdempotencyRecords: idempotencyRecords}, nil
 }
 
 // Restore replaces the store state from a validated snapshot.
 func (m *MemoryStore) Restore(snapshot Snapshot) error {
+	merchants := make(map[string]Merchant, len(snapshot.Merchants))
+	merchantKeys := make(map[string]string, len(snapshot.Merchants))
+	for _, merchant := range snapshot.Merchants {
+		if merchant.ID == "" || merchant.AccountID == "" || merchant.IdempotencyKey == "" {
+			return ErrInvalidSnapshot
+		}
+		if _, ok := merchants[merchant.ID]; ok {
+			return ErrInvalidSnapshot
+		}
+		if _, ok := merchantKeys[merchant.IdempotencyKey]; ok {
+			return ErrInvalidSnapshot
+		}
+		merchants[merchant.ID], merchantKeys[merchant.IdempotencyKey] = merchant, merchant.ID
+	}
+	requests := make(map[string]PaymentRequest, len(snapshot.PaymentRequests))
+	for _, r := range snapshot.PaymentRequests {
+		if r.ID == "" || r.RequesterAccountID == "" || r.PayerAccountID == "" || r.AmountPaise <= 0 {
+			return ErrInvalidSnapshot
+		}
+		if _, exists := requests[r.ID]; exists {
+			return ErrInvalidSnapshot
+		}
+		requests[r.ID] = r
+	}
+	results := make(map[string]PaymentRequestResult, len(snapshot.PaymentRequestResults))
+	for _, r := range snapshot.PaymentRequestResults {
+		if r.Key == "" || r.Fingerprint == "" {
+			return ErrInvalidSnapshot
+		}
+		if _, exists := results[r.Key]; exists {
+			return ErrInvalidSnapshot
+		}
+		results[r.Key] = r
+	}
+	transfers, err := restoreTransfers(snapshot.Transfers)
+	if err != nil {
+		return err
+	}
 	accounts := make(map[string]Account, len(snapshot.Accounts))
 	for _, account := range snapshot.Accounts {
 		if account.ID == "" {
@@ -236,7 +285,7 @@ func (m *MemoryStore) Restore(snapshot Snapshot) error {
 			if err := json.Unmarshal(record.Result, &request.transferResult); err != nil || request.transferResult.TransferID == "" || request.transferResult.State == "" {
 				return ErrInvalidSnapshot
 			}
-		} else if record.Operation != "create-account" {
+		} else if record.Operation != "create-account" && record.Operation != "cross-transfer" {
 			return ErrInvalidSnapshot
 		}
 		idempotency[record.Key] = request
@@ -245,6 +294,10 @@ func (m *MemoryStore) Restore(snapshot Snapshot) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	m.accounts = accounts
+	m.merchants, m.merchantKeys = merchants, merchantKeys
+	m.paymentRequests = requests
+	m.requestResults = results
+	m.transfers = transfers
 	m.holds = append([]Hold(nil), snapshot.Holds...)
 	m.entries = append([]LedgerEntry(nil), snapshot.Entries...)
 	m.idempotency = idempotency
